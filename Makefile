@@ -27,7 +27,8 @@ fmt-check:
 	fi; \
 	if [ -n "$$files" ]; then echo "Code is not formatted. Run: make fmt"; printf '%s\n' "$$files"; exit 1; fi
 
-check: fmt lint test
+check:
+	dva ci check
 
 clean:
 	rm -f coverage.out
