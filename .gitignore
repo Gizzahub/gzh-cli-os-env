@@ -12,11 +12,16 @@ coverage.html
 .idea/
 .vscode/
 
-# CE task runtime: track only the root declaration. ~/.gitignore_global ignores
-# .ce/, so the root directory is re-included and its other contents re-ignored.
+# CE task runtime: track the root declaration, the retirement tombstone
+# (ce-agent-kit ADR-0235) and the judgment runner under .ce/readiness/
+# (ADR-0247; run-finish runs the copy at the integration target).
+# ~/.gitignore_global ignores .ce/, so the root directory is re-included and its
+# other contents re-ignored.
 !/.ce/
 /.ce/*
 !/.ce/task-runtime.yaml
+!/.ce/task-runtime.retired.yaml
+!/.ce/readiness/
 
 # Task cards live in the gzh-cli-devbox board (user decision 2026-11-18).
 /tasks/
