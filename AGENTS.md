@@ -21,6 +21,10 @@
 
 OS/Desktop Environment Configuration Library for gzh-cli ecosystem.
 
+Use [the CI declaration](dva.yml) and `dva ci --list --json` to choose a gate.
+Follow `quality:verification-workflow` for evidence. The optional `dva ci context`
+profile requires CE and checks resolved documentation references locally.
+
 ## Quick Start
 
 ```bash

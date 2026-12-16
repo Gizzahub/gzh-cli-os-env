@@ -1,20 +1,62 @@
 ci:
+  contract: standard
+  checks:
+    format:
+      run: "make fmt-check"
+    lint:
+      run: "make lint"
+    test:
+      run: "make test"
+    go-vet:
+      run: "go vet ./..."
+    staged-diff:
+      run: "git diff --cached --check"
+  dev:
+    timeout: 5m
+    steps:
+      - uses: go-vet
+  commit:
+    timeout: 5m
+    steps:
+      - uses: staged-diff
+      - uses: go-vet
+        depends_on: [staged-diff]
+  integrate:
+    timeout: 15m
+    steps:
+      - uses: format
+      - uses: lint
+        depends_on: [format]
+      - uses: test
+        depends_on: [lint]
+  full:
+    timeout: 30m
+    steps:
+      - uses: go-vet
+      - uses: format
+        depends_on: [go-vet]
+      - uses: lint
+        depends_on: [format]
+      - uses: test
+        depends_on: [lint]
   profiles:
     check:
-      description: Formatting, lint, and Go tests
+      description: "Formatting, lint, and Go tests"
       timeout: 15m
       steps:
-        - name: format
-          run: make fmt-check
-        - name: lint
-          run: make lint
+        - uses: format
+        - uses: lint
           depends_on: [format]
-        - name: test
-          run: make test
+        - uses: test
           depends_on: [lint]
     github-test:
-      description: GitHub Actions Go tests
+      description: "GitHub Actions Go tests"
       timeout: 15m
       steps:
-        - name: test
-          run: make test
+        - uses: test
+    context:
+      description: Check resolved documentation references with local CE and DVA
+      timeout: 1m
+      steps:
+        - name: context
+          run: dva manifest --json | ce validate context . --dva-manifest - --strict --json
