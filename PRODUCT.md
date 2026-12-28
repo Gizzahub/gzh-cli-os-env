@@ -32,9 +32,8 @@ ______________________________________________________________________
 
 ## Goals (Measurable Targets)
 
-로드맵의 SSoT는 devbox `tasks/plan/GZH_CLI_OS_ENV.md`이며, 진행 상태는
-`tasks/doing/P2-os-env-rebuild-continue.md`가 추적한다. 아래 목표는 그 Phase
-구분과 1:1로 대응한다.
+제품 범위와 목표는 아래 G1~G5에서 정의한다. 진행 중인 작업은
+`gzh-cli-devbox`의 [공용 보드 안내](AGENTS.md#development-workflow)를 따른다.
 
 G1. **Environment detection** (Phase 1 — 완료)
 
@@ -67,8 +66,7 @@ G4. **Pure-function separation**
 G5. **Test reliability**
 
 - Target: 커버리지 >= 80%
-- 현재 pkg/display 80.0% · pkg/detector 78.6% · pkg/power 57.9% ·
-  pkg/system 51.5% · cmd/os-env 32.5%
+- 측정값은 대상 리비전의 커버리지 보고서에서 확인한다.
 
 ______________________________________________________________________
 
@@ -77,7 +75,7 @@ ______________________________________________________________________
 - No 독립 실행 바이너리 — 라이브러리로 존재한다 (SOUL 게이트 2)
 - No OS·데스크톱 환경 자체 대체 — 기존 도구(`pmset`, `gsettings`, `powercfg` 등)를
   감쌀 뿐이다 (SOUL 신념 1)
-- No 설계문서 6개 영역 밖 확장 — 범위는 `tasks/plan/GZH_CLI_OS_ENV.md`가 고정한다
+- No G2에서 정의한 6개 도메인 밖으로 범위 확장
 - No 권한 상승(sudo) — 시스템 전역 설정 자동 변경 금지
 - No GUI·데몬
 
