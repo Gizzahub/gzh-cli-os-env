@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/gizzahub/gzh-cli-core/cli"
 	"github.com/gizzahub/gzh-cli-os-env/pkg/shortcuts"
 	"github.com/spf13/cobra"
 )
@@ -17,6 +18,7 @@ func newShortcutsCmd() *cobra.Command {
 		Short: "Keyboard shortcut management",
 	}
 	cmd.AddCommand(newShortcutsListCmd())
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
@@ -65,6 +67,7 @@ than guessed. Other platforms are not yet supported.`,
 	}
 
 	cmd.Flags().BoolVar(&all, "all", false, "Include disabled shortcuts")
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 

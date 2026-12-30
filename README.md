@@ -35,14 +35,14 @@ os-env system hosts           # 시스템 hosts 항목 목록 (읽기 전용)
 os-env system locale          # 현재 locale (macOS)
 os-env system timezone        # 현재 timezone (macOS)
 os-env display list           # 연결된 디스플레이 목록
-os-env backup create -o snap.tar.gz
+os-env backup create --output-file snap.tar.gz
 os-env backup restore -i snap.tar.gz
 os-env backup restore -i snap.tar.gz --apply --dry-run   # plan only
 os-env backup restore -i snap.tar.gz --apply             # locale/timezone write
 os-env backup diff --from snap.tar.gz
 os-env sync status --remote ~/dotfiles/os-env
 os-env sync push --remote ~/dotfiles/os-env [-i snap.tar.gz] [--dry-run]
-os-env sync pull --remote ~/dotfiles/os-env [-o snap.tar.gz] [--apply] [--dry-run]
+os-env sync pull --remote ~/dotfiles/os-env [--output-file snap.tar.gz] [--apply] [--dry-run]
 ```
 
 ## Library Usage

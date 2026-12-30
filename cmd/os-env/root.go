@@ -6,7 +6,10 @@
 // binary and parent CLIs that wrap it.
 package osenv
 
-import "github.com/spf13/cobra"
+import (
+	"github.com/gizzahub/gzh-cli-core/cli"
+	"github.com/spf13/cobra"
+)
 
 // NewRootCmd creates the root command for OS / desktop environment management.
 // Designed for direct use or wrapping by a parent CLI (e.g. gzh-cli).
@@ -38,5 +41,8 @@ Examples:
 	cmd.AddCommand(newBackupCmd())
 	cmd.AddCommand(newSyncCmd())
 
+	var diagnostics cli.GlobalFlags
+	cli.AddGlobalV2Flags(cmd, &diagnostics)
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }

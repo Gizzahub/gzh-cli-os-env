@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/gizzahub/gzh-cli-core/cli"
 	"github.com/gizzahub/gzh-cli-os-env/pkg/input"
 	"github.com/spf13/cobra"
 )
@@ -17,11 +18,12 @@ func newInputCmd() *cobra.Command {
 		Short: "Input device management",
 	}
 	cmd.AddCommand(newInputKeyboardCmd())
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
 func newInputKeyboardCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "keyboard",
 		Short: "Show keyboard configuration",
 		Long: `Show keyboard repeat settings and enabled input sources.
@@ -66,6 +68,8 @@ supported.`,
 			return nil
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }
 
 // describeRepeat renders a repeat setting, keeping "not set" distinct from a

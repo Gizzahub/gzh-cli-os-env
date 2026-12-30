@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/gizzahub/gzh-cli-core/cli"
 	"github.com/gizzahub/gzh-cli-os-env/pkg/display"
 	"github.com/spf13/cobra"
 )
@@ -17,11 +18,12 @@ func newDisplayCmd() *cobra.Command {
 		Short: "Display / monitor management",
 	}
 	cmd.AddCommand(newDisplayListCmd())
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
 func newDisplayListCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "list",
 		Short: "List connected displays",
 		Long: `List connected displays and their resolutions.
@@ -54,4 +56,6 @@ not yet supported.`,
 			return nil
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/gizzahub/gzh-cli-core/cli"
 	"github.com/gizzahub/gzh-cli-os-env/pkg/power"
 	"github.com/spf13/cobra"
 )
@@ -17,11 +18,12 @@ func newPowerCmd() *cobra.Command {
 		Short: "Power and battery management",
 	}
 	cmd.AddCommand(newBatteryCmd())
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
 func newBatteryCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "battery",
 		Short: "Show current battery status",
 		Long: `Show the current battery status (source, percent, charging state).
@@ -51,4 +53,6 @@ On macOS this reads ` + "`pmset -g batt`" + `. Other platforms are not yet suppo
 			return err
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }

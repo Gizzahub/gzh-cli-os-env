@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/gizzahub/gzh-cli-core/cli"
 	"github.com/gizzahub/gzh-cli-os-env/pkg/system"
 	"github.com/spf13/cobra"
 )
@@ -18,11 +19,12 @@ func newSystemCmd() *cobra.Command {
 		Short: "System settings (hosts, locale, timezone)",
 	}
 	cmd.AddCommand(newSystemHostsCmd(), newSystemLocaleCmd(), newSystemTimezoneCmd())
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
 func newSystemHostsCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "hosts",
 		Short: "List system hosts file entries (read-only)",
 		Long: `List entries from the platform hosts file.
@@ -46,10 +48,12 @@ and is not supported here.`,
 			return nil
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }
 
 func newSystemLocaleCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "locale",
 		Short: "Show the current locale",
 		Args:  cobra.NoArgs,
@@ -65,10 +69,12 @@ func newSystemLocaleCmd() *cobra.Command {
 			return err
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }
 
 func newSystemTimezoneCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "timezone",
 		Short: "Show the current timezone",
 		Args:  cobra.NoArgs,
@@ -81,4 +87,6 @@ func newSystemTimezoneCmd() *cobra.Command {
 			return err
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }

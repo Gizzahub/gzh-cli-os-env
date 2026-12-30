@@ -64,3 +64,15 @@ directly — clone first, then pass the local path. The rebuild plan and
 card were retired from the gzh-cli-devbox board in `ade1c0d` (2026-09-12);
 read them from its history: `tasks/_archive/plan/GZH_CLI_OS_ENV.md` and
 `tasks/_archive/P2-os-env-rebuild-continue.md` at `ade1c0d^`.
+
+## CLI output v2
+
+Use detect --json for structured detection. Backup create and sync pull take --output-file instead of -o for archive paths.
+
+Declare each Cobra command at construction with gzh-cli-core/cli.
+Use AddOutputV2Flags for documents and DeclareTextOutput for text or help.
+Keep child arguments, saved artifacts and terminal output separate.
+Explicit flags override GZH_OUTPUT and agent detection. JSON defaults to full,
+pretty output. --llm selects compact summary JSON. Without a projection the
+summary keeps all fields. Use --json --compact for one-line full results.
+The CI test TestCLIOutputPolicy checks the registered tree including hidden commands.

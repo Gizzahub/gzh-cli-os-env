@@ -8,6 +8,7 @@ import (
 	"io"
 	"path/filepath"
 
+	"github.com/gizzahub/gzh-cli-core/cli"
 	"github.com/gizzahub/gzh-cli-os-env/pkg/backup"
 	"github.com/spf13/cobra"
 )
@@ -18,6 +19,7 @@ func newBackupCmd() *cobra.Command {
 		Short: "Create and restore OS config backups",
 	}
 	cmd.AddCommand(newBackupCreateCmd(), newBackupRestoreCmd(), newBackupDiffCmd())
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
@@ -47,7 +49,8 @@ into a gzip tar archive (manifest.json inside).`,
 			return err
 		},
 	}
-	cmd.Flags().StringVarP(&output, "output", "o", "", "output archive path (default os-config-backup.tar.gz)")
+	cmd.Flags().StringVar(&output, "output-file", "", "output archive path (default os-config-backup.tar.gz)")
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
@@ -102,6 +105,7 @@ Use --apply --dry-run to print the planned domains without writing.`,
 	if err := cmd.MarkFlagRequired("input"); err != nil {
 		panic(err)
 	}
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
@@ -200,5 +204,6 @@ func newBackupDiffCmd() *cobra.Command {
 	if err := cmd.MarkFlagRequired("from"); err != nil {
 		panic(err)
 	}
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }

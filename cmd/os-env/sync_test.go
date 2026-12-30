@@ -74,7 +74,7 @@ func TestSync_CLI_PushPullStatus(t *testing.T) {
 	out = &bytes.Buffer{}
 	cmd.SetOut(out)
 	cmd.SetErr(&bytes.Buffer{})
-	cmd.SetArgs([]string{"sync", "pull", "--remote", remote, "--output", dst, "--dry-run"})
+	cmd.SetArgs([]string{"sync", "pull", "--remote", remote, "--output-file", dst, "--dry-run"})
 	if err := cmd.Execute(); err != nil {
 		t.Fatalf("pull dry-run: %v", err)
 	}
@@ -90,7 +90,7 @@ func TestSync_CLI_PushPullStatus(t *testing.T) {
 	out = &bytes.Buffer{}
 	cmd.SetOut(out)
 	cmd.SetErr(&bytes.Buffer{})
-	cmd.SetArgs([]string{"sync", "pull", "--remote", remote, "--output", dst})
+	cmd.SetArgs([]string{"sync", "pull", "--remote", remote, "--output-file", dst})
 	if err := cmd.Execute(); err != nil {
 		t.Fatalf("pull: %v", err)
 	}

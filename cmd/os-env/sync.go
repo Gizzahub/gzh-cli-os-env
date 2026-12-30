@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/gizzahub/gzh-cli-core/cli"
 	"github.com/gizzahub/gzh-cli-os-env/pkg/cfgsync"
 	"github.com/spf13/cobra"
 )
@@ -24,6 +25,7 @@ Secret policy: only the backup archive (manifest.json allowlist) is
 transferred. Tokens and credentials are never part of the default payload.`,
 	}
 	cmd.AddCommand(newSyncStatusCmd(), newSyncPushCmd(), newSyncPullCmd())
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
@@ -45,6 +47,7 @@ func newSyncStatusCmd() *cobra.Command {
 	if err := cmd.MarkFlagRequired("remote"); err != nil {
 		panic(err)
 	}
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
@@ -82,6 +85,7 @@ Use --dry-run to print planned actions without writing.`,
 	if err := cmd.MarkFlagRequired("remote"); err != nil {
 		panic(err)
 	}
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
@@ -123,12 +127,13 @@ Use --apply --dry-run to plan copy + apply without writing.`,
 		},
 	}
 	cmd.Flags().StringVar(&remote, "remote", "", "local remote directory (required)")
-	cmd.Flags().StringVarP(&output, "output", "o", "", "local destination archive (default os-config-backup.tar.gz)")
+	cmd.Flags().StringVar(&output, "output-file", "", "local destination archive (default os-config-backup.tar.gz)")
 	cmd.Flags().BoolVar(&apply, "apply", false, "after pull, apply supported domains to the host")
 	cmd.Flags().BoolVar(&dryRun, "dry-run", false, "plan actions without writing")
 	if err := cmd.MarkFlagRequired("remote"); err != nil {
 		panic(err)
 	}
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
