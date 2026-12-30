@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 
 // Package osenv provides the os-env command tree for managing OS and desktop
-// environment settings. NewRootCmd is the entry point for both the standalone
-// binary and parent CLIs that wrap it.
+// environment settings. NewRootCmd builds the standalone command.
+// Parent CLIs use NewEmbeddedCmd.
 package osenv
 
 import (
@@ -12,8 +12,15 @@ import (
 )
 
 // NewRootCmd creates the root command for OS / desktop environment management.
-// Designed for direct use or wrapping by a parent CLI (e.g. gzh-cli).
 func NewRootCmd() *cobra.Command {
+	cmd := NewEmbeddedCmd()
+	var diagnostics cli.GlobalFlags
+	cli.AddGlobalV2Flags(cmd, &diagnostics)
+	return cmd
+}
+
+// NewEmbeddedCmd inherits the host command’s diagnostics.
+func NewEmbeddedCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "os-env",
 		Short: "Manage OS and desktop environment configurations",
@@ -41,8 +48,6 @@ Examples:
 	cmd.AddCommand(newBackupCmd())
 	cmd.AddCommand(newSyncCmd())
 
-	var diagnostics cli.GlobalFlags
-	cli.AddGlobalV2Flags(cmd, &diagnostics)
 	cli.DeclareTextOutput(cmd)
 	return cmd
 }
